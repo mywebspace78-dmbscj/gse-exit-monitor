@@ -126,6 +126,7 @@ svg .lbl{fill:var(--ink)}
 </head>
 <body>
 <div class="wrap">
+<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end;font-size:.9rem;margin-bottom:-16px"><a href="guide.html" style="color:var(--accent)">Preferreds guide</a><a href="faq.html" style="color:var(--accent)">FAQ</a><a href="about.html" style="color:var(--accent)">About &amp; contact</a></nav>
 <div class="masthead" role="banner">
 <h1 class="sr-only">GSE Exit Monitor</h1>
 <svg class="mast" viewBox="0 0 1440 360" width="100%" role="img" aria-label="GSE Exit Monitor masthead: outline of the U.S. Treasury Building with FNMA and FMCC preferred tickers and the government's estimated 388 billion dollar senior preferred preference" style="display:block;height:auto">
@@ -302,7 +303,7 @@ svg .lbl{fill:var(--ink)}
 </section>
 
 <!-- AD SLOT 1: between the narrative and the data, before the Junior preferred tracker. Paste the Google AdSense ad unit code inside this div and delete the hidden attribute. -->
-<aside class="ad-slot" id="ad-slot-1" aria-label="Advertisement">
+<aside class="ad-slot" id="ad-slot-1" aria-label="Advertisement" hidden>
 <!-- horizonal ad 1 -->
 <ins class="adsbygoogle"
      style="display:block"
@@ -311,7 +312,7 @@ svg .lbl{fill:var(--ink)}
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+     if(!document.currentScript.closest('[hidden]'))(adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </aside>
 <header>
@@ -564,7 +565,7 @@ svg .lbl{fill:var(--ink)}
 
 
 <!-- AD SLOT 2: after Recap notes, before Footnotes and resources. Paste the Google AdSense ad unit code inside this div and delete the hidden attribute. -->
-<aside class="ad-slot" id="ad-slot-2" aria-label="Advertisement">
+<aside class="ad-slot" id="ad-slot-2" aria-label="Advertisement" hidden>
 <!-- ad 2 -->
 <ins class="adsbygoogle"
      style="display:block"
@@ -573,7 +574,7 @@ svg .lbl{fill:var(--ink)}
      data-ad-format="auto"
      data-full-width-responsive="true"></ins>
 <script>
-     (adsbygoogle = window.adsbygoogle || []).push({});
+     if(!document.currentScript.closest('[hidden]'))(adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </aside>
 <footer class="foot">
@@ -629,7 +630,7 @@ svg .lbl{fill:var(--ink)}
   <section id="disclosure" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
     <h3 style="margin:0 0 6px">Disclosure</h3>
     <p>The GSE Exit Monitor is intended only for tracking purposes and is not investment advice. The publishers (Teanga and My New Webspace, two Rhode Island DBAs) and their families have investments in many of the securities mentioned and may sell or buy additional amounts at any time. Information on this site is taken from sources believed to be reliable but is not guaranteed; users should verify prices before making any investment decision.</p>
-    <p><a href="privacy.html" style="color:var(--accent)">Privacy policy</a></p>
+    <p><a href="guide.html" style="color:var(--accent)">Preferreds guide</a> · <a href="faq.html" style="color:var(--accent)">FAQ</a> · <a href="about.html" style="color:var(--accent)">About &amp; contact</a> · <a href="privacy.html" style="color:var(--accent)">Privacy policy</a></p>
   </section>
 </footer>
 </div>
