@@ -1,0 +1,47 @@
+name: Weekly benchmark rates update
+
+on:
+  schedule:
+    # 15:00 UTC every Saturday (10 am Eastern in winter, 11 am in summer)
+    - cron: '0 15 * * 6'
+  workflow_dispatch: {}   # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write
+  actions: write   # lets this job start the Pages deploy after it pushes
+
+concurrency:
+  group: nightly-prices   # same group as the nightly price update, so the two never run at once
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Fetch rates and update index.html
+        id: rates
+        run: node scripts/update-rates.mjs
+      - name: Commit and push if the page changed
+        id: commit
+        run: |
+          if git diff --quiet; then echo "No changes."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git commit -am "Weekly benchmark rates update $(date -u +%Y-%m-%d)"
+          git push
+          echo "changed=yes" >> "$GITHUB_OUTPUT"
+      - name: Redeploy the site
+        if: steps.commit.outputs.changed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run static.yml --ref main
+      - name: Report a partial update
+        if: steps.rates.outputs.partial == 'yes'
+        run: |
+          echo "One of the two rate sources could not be read; its values were left unchanged. See the 'Fetch rates' step."
+          exit 1
