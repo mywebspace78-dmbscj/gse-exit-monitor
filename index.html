@@ -116,6 +116,8 @@ svg .lbl{fill:var(--ink)}
 .topnav a{display:block;padding:6px 11px;border-radius:999px;font:500 .86rem var(--f-body);color:var(--muted);text-decoration:none}
 .topnav a:hover{color:var(--ink);background:var(--soft)}
 .topnav a[aria-current="true"]{color:var(--surface);background:var(--accent)}
+.topnav a.navweekly{color:var(--accent);font-weight:600;box-shadow:inset 0 0 0 1.5px var(--accent)}
+.topnav a.navweekly:hover{color:var(--surface);background:var(--accent)}
 [id]{scroll-margin-top:64px}
 #toTop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:max(16px,env(safe-area-inset-bottom,0px));z-index:30;border-radius:999px;padding:9px 14px;box-shadow:0 2px 8px rgba(0,0,0,.18);opacity:0;pointer-events:none;transition:opacity .2s}
 #toTop.show{opacity:1;pointer-events:auto}
@@ -160,6 +162,7 @@ svg .lbl{fill:var(--ink)}
 </svg>
 </div>
 <nav class="topnav" aria-label="Page sections"><ul>
+<li><a href="weekly.html" class="navweekly">Weekly Monitor</a></li>
 <li><a href="#intro">Overview</a></li>
 <li><a href="#outcomes">Exit options</a></li>
 <li><a href="#scorecard">Scorecard</a></li>
@@ -1000,12 +1003,12 @@ renderAll();renderHist();
 <script>
 (()=>{
 const links=[...document.querySelectorAll('.topnav a')];
-const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const secs=links.map(a=>{const h=a.getAttribute('href');return h.startsWith('#')?document.querySelector(h):null});
 const top=document.getElementById('toTop');
 top.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 let tick=false;
 function upd(){tick=false;const y=window.scrollY;top.classList.toggle('show',y>600);
-  let cur=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<=90)cur=i});
+  let cur=-1;secs.forEach((s,i)=>{if(s&&s.getBoundingClientRect().top<=90)cur=i});
   links.forEach((a,i)=>{if(i===cur){a.setAttribute('aria-current','true')}else a.removeAttribute('aria-current')});
   const act=links[cur];if(act){const ul=act.closest('ul');const r=act.getBoundingClientRect(),u=ul.getBoundingClientRect();if(r.left<u.left||r.right>u.right)ul.scrollLeft+=r.left-u.left-24}}
 window.addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
