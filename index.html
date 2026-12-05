@@ -126,7 +126,7 @@ svg .lbl{fill:var(--ink)}
 </head>
 <body>
 <div class="wrap">
-<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end;font-size:.9rem;margin-bottom:-16px"><a href="guide.html" style="color:var(--accent)">Preferreds guide</a><a href="faq.html" style="color:var(--accent)">FAQ</a><a href="about.html" style="color:var(--accent)">About &amp; contact</a></nav>
+<nav aria-label="Site" style="display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:flex-end;font-size:.9rem;margin-bottom:-16px"><a href="weekly.html" style="color:var(--accent)">Weekly Monitor</a><a href="guide.html" style="color:var(--accent)">Preferreds guide</a><a href="faq.html" style="color:var(--accent)">FAQ</a><a href="about.html" style="color:var(--accent)">About &amp; contact</a></nav>
 <div class="masthead" role="banner">
 <h1 class="sr-only">GSE Exit Monitor</h1>
 <svg class="mast" viewBox="0 0 1440 360" width="100%" role="img" aria-label="GSE Exit Monitor masthead: outline of the U.S. Treasury Building with FNMA and FMCC preferred tickers and the government's estimated 388 billion dollar senior preferred preference" style="display:block;height:auto">
@@ -170,6 +170,12 @@ svg .lbl{fill:var(--ink)}
 <li><a href="#recap-notes">Recap notes</a></li>
 <li><a href="#resources">Sources</a></li>
 </ul></nav>
+<!-- THIS WEEK: replace the date, summary and link each week -->
+<section id="this-week" class="panel" style="display:grid;gap:8px;border-left:4px solid var(--accent)">
+  <div class="eyebrow">Weekly Monitor · week ending December 4, 2026</div>
+  <p style="margin:0">FNMA and FMCC common fell about 8.5% for the week, while the junior preferred gained 6% to 7% after a brief Monday spike (FNMAS +11%, FNMAT +17% on the day). No significant policy news; a reorganization announcement looks unlikely before next year.</p>
+  <p style="margin:0"><a href="weekly.html" style="color:var(--accent);font-weight:600">Read the full Weekly Monitor →</a></p>
+</section>
 <section id="intro" class="panel" style="display:grid;gap:12px">
   <h2>Introduction</h2>
   <p>One of the great debates on Wall Street is how the GSEs, Fannie Mae and Freddie Mac, will finally be resolved: the terms set before their release from conservatorship, the release itself, their relisting on a major stock exchange and a return to fair market value. The GSEs were chartered as government-sponsored enterprises to provide liquidity to the mortgage market, purchase mortgages and retain the credit risk. They were two of the most successful and profitable financial services stocks from the 1980s through 2007. Eighteen years ago, during the financial crisis, the government rescued the GSEs with extensive funding to keep them operating and prevent a systemic failure. Then, as today, FNMA and FMCC financed over 50% of the residential housing market. Under conservatorship, the companies have once again become extremely profitable, paid significant dividends to the government and repaired their balance sheets. As a result of the conservatorship, however, Freddie Mac’s stock fell from $64 in January 2007 to $0.50 a share by January 2009 and Fannie Mae’s from $56.50 to $0.60, and both were trading below $1 (61 cents and 45 cents) when they were delisted from the New York Stock Exchange in June 2010.<sup><a href="#fn-cnn" style="color:var(--accent)">12</a></sup></p>
@@ -368,13 +374,13 @@ svg .lbl{fill:var(--ink)}
   <div class="panel">
     <h3>Benchmark rates (%)</h3>
     <div class="row">
-      <label class="fld">2-yr CMT<input type="number" step="0.01" id="r2y" value="4.86"></label>
-      <label class="fld">5-yr CMT<input type="number" step="0.01" id="r5y" value="4.92"></label>
-      <label class="fld">10-yr CMT<input type="number" step="0.01" id="r10y" value="5.08"></label>
-      <label class="fld">3-mo Term SOFR<input type="number" step="0.01" id="s3m" value="4.28"></label>
-      <label class="fld">12-mo Term SOFR<input type="number" step="0.01" id="s12m" value="4.69"></label>
+      <label class="fld">2-yr CMT<input type="number" step="0.01" id="r2y" value="4.80"></label>
+      <label class="fld">5-yr CMT<input type="number" step="0.01" id="r5y" value="4.90"></label>
+      <label class="fld">10-yr CMT<input type="number" step="0.01" id="r10y" value="5.10"></label>
+      <label class="fld">3-mo Term SOFR<input type="number" step="0.01" id="s3m" value="4.18"></label>
+      <label class="fld">12-mo Term SOFR<input type="number" step="0.01" id="s12m" value="4.63"></label>
     </div>
-    <p class="hint">Used for the floating-rate series. Defaults are U.S. Treasury par yields (2-, 5- and 10-year) for Dec 3, 2026 and CME Term SOFR rates (3- and 12-month) for Dec 4, 2026; you can edit them. Spread adjustments of 0.26161% (3-mo) and 0.71513% (12-mo) are applied where the contract says "spread-adjusted".</p>
+    <p class="hint">Used for the floating-rate series. Defaults are U.S. Treasury par yields (2-, 5- and 10-year) and CME Term SOFR rates (3- and 12-month) for Nov 17, 2026; you can edit them. Spread adjustments of 0.26161% (3-mo) and 0.71513% (12-mo) are applied where the contract says "spread-adjusted".</p>
   </div>
 </section>
 
@@ -630,7 +636,7 @@ svg .lbl{fill:var(--ink)}
   <section id="disclosure" style="margin-top:18px;padding-top:14px;border-top:1px solid var(--line)">
     <h3 style="margin:0 0 6px">Disclosure</h3>
     <p>The GSE Exit Monitor is intended only for tracking purposes and is not investment advice. The publishers (Teanga and My New Webspace, two Rhode Island DBAs) and their families have investments in many of the securities mentioned and may sell or buy additional amounts at any time. Information on this site is taken from sources believed to be reliable but is not guaranteed; users should verify prices before making any investment decision.</p>
-    <p><a href="guide.html" style="color:var(--accent)">Preferreds guide</a> · <a href="faq.html" style="color:var(--accent)">FAQ</a> · <a href="about.html" style="color:var(--accent)">About &amp; contact</a> · <a href="privacy.html" style="color:var(--accent)">Privacy policy</a></p>
+    <p><a href="weekly.html" style="color:var(--accent)">Weekly Monitor</a> · <a href="guide.html" style="color:var(--accent)">Preferreds guide</a> · <a href="faq.html" style="color:var(--accent)">FAQ</a> · <a href="about.html" style="color:var(--accent)">About &amp; contact</a> · <a href="privacy.html" style="color:var(--accent)">Privacy policy</a></p>
   </section>
 </footer>
 </div>
