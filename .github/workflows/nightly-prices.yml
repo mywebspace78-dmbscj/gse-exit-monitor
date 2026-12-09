@@ -4,6 +4,9 @@ on:
   schedule:
     # 23:30 UTC, Monday to Friday (6:30 pm Eastern in winter, 7:30 pm in summer)
     - cron: '30 23 * * 1-5'
+    # Backup run 2 hours later (01:30 UTC, Tuesday to Saturday). If the first run already
+    # updated the page, the backup stops after a single Alpha Vantage call.
+    - cron: '30 1 * * 2-6'
   workflow_dispatch: {}   # lets you run it by hand from the Actions tab
 
 permissions:
@@ -19,10 +22,10 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: '20'
+          node-version: '22'
       - name: Fetch prices and update index.html
         env:
           ALPHAVANTAGE_API_KEY: ${{ secrets.ALPHAVANTAGE_API_KEY }}
