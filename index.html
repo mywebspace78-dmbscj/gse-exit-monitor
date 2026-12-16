@@ -125,6 +125,16 @@ svg .lbl{fill:var(--ink)}
 [hidden]{display:none!important}
 .ad-slot{display:block;min-height:90px;margin:0 auto;width:100%;max-width:728px;text-align:center}
 .ad-slot::before{content:"Advertisement";display:block;font:500 .68rem var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.amz-picks{display:grid;gap:10px;margin:0 auto;width:100%;max-width:980px}
+.amz-picks .eyebrow{text-align:center;line-height:1.5}
+.amz-grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.amz-book{display:grid;gap:6px;align-content:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px}
+.amz-book h3{font-size:1rem;line-height:1.25}
+.amz-book .by{font-size:.86rem;color:var(--muted)}
+.amz-book p{font-size:.88rem}
+.amz-book a.amz-btn{justify-self:start;margin-top:4px;font:500 .85rem var(--f-body);color:var(--accent);border:1px solid var(--accent);border-radius:5px;padding:6px 12px;text-decoration:none}
+.amz-book a.amz-btn:hover{background:var(--soft)}
+.amz-note{font-size:.78rem;color:var(--muted);text-align:center}
 </style>
 </head>
 <body>
@@ -324,6 +334,16 @@ svg .lbl{fill:var(--ink)}
 <script>
      if(!document.currentScript.closest('[hidden]'))(adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</aside>
+<!-- AMAZON ASSOCIATES 1: recommended reading (affiliate links, tag mywebsi0e9773-20) -->
+<aside class="amz-picks" id="amazon-picks-1" aria-label="Recommended reading">
+  <div class="eyebrow">Recommended reading</div>
+  <div class="amz-grid">
+    <article class="amz-book"><h3>1929: Inside the Greatest Crash in Wall Street History</h3><span class="by">Andrew Ross Sorkin</span><p>How the 1929 crash unfolded and the people at its center, from the author of Too Big to Fail.</p><a class="amz-btn" href="https://www.amazon.com/dp/0593296966?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+    <article class="amz-book"><h3>The Warren Buffett Way (30th Anniversary Edition)</h3><span class="by">Robert G. Hagstrom</span><p>The classic guide to the investing principles behind Berkshire Hathaway, updated for its 30th anniversary.</p><a class="amz-btn" href="https://www.amazon.com/dp/139423984X?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+    <article class="amz-book"><h3>The French Illusion</h3><span class="by">John Grisham</span><p>A Paris honeymoon turns into a kidnapping in Grisham’s latest thriller. A lighter pick for the weekend.</p><a class="amz-btn" href="https://www.amazon.com/dp/0385550545?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+  </div>
+  <p class="amz-note">Affiliate links: as an Amazon Associate, the GSE Exit Monitor earns from qualifying purchases.</p>
 </aside>
 <header>
   <div class="eyebrow">Fannie Mae · Freddie Mac · junior preferred</div>
@@ -587,6 +607,16 @@ svg .lbl{fill:var(--ink)}
      if(!document.currentScript.closest('[hidden]'))(adsbygoogle = window.adsbygoogle || []).push({});
 </script>
 </aside>
+<!-- AMAZON ASSOCIATES 2: best sellers (affiliate links, tag mywebsi0e9773-20) -->
+<aside class="amz-picks" id="amazon-picks-2" aria-label="Best sellers">
+  <div class="eyebrow">Best sellers on the New York Times business list</div>
+  <div class="amz-grid">
+    <article class="amz-book"><h3>The Art of Spending Money</h3><span class="by">Morgan Housel</span><p>From the author of The Psychology of Money: how to spend in ways that actually make life richer.</p><a class="amz-btn" href="https://www.amazon.com/dp/0593716620?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+    <article class="amz-book"><h3>Die With Zero</h3><span class="by">Bill Perkins</span><p>A case for spending your wealth on experiences while you can, instead of dying with money unspent.</p><a class="amz-btn" href="https://www.amazon.com/dp/0358567092?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+    <article class="amz-book"><h3>Atomic Habits</h3><span class="by">James Clear</span><p>The long-running No. 1 best seller on how small, steady habits compound into big results.</p><a class="amz-btn" href="https://www.amazon.com/dp/0735211299?tag=mywebsi0e9773-20" target="_blank" rel="sponsored noopener">View on Amazon</a></article>
+  </div>
+  <p class="amz-note">Affiliate links: as an Amazon Associate, the GSE Exit Monitor earns from qualifying purchases.</p>
+</aside>
 <footer class="foot">
   <p>Terms come from Fannie Mae's description of securities filed with its 2023 Form 10-K and Freddie Mac's 2023 Form 10-K exhibit 4.30. Two Fannie Mae series are left out: Series D, which has no trading symbol, and convertible Series 2004-1 (FNMFO).</p>
   <p id="excludedNote"><strong>Not compared:</strong> FNMAM, FNMAO, FNMAK, FMCKN, FMCCL, FMCCI, FMCCS, FMCCK, FMCCP, FMCKO and FMCCM are left out of every table, chart and total because of their low trading volume and wide price spreads.</p>
@@ -641,6 +671,7 @@ svg .lbl{fill:var(--ink)}
     <h3 style="margin:0 0 6px">Disclosure</h3>
     <p>The GSE Exit Monitor is intended only for tracking purposes and is not investment advice. The publishers (Teanga and My New Webspace, two Rhode Island DBAs) and their families have investments in many of the securities mentioned and may sell or buy additional amounts at any time. Information on this site is taken from sources believed to be reliable but is not guaranteed; users should verify prices before making any investment decision.</p>
     <p><a href="weekly.html" style="color:var(--accent)">Weekly Monitor</a> · <a href="guide.html" style="color:var(--accent)">Preferreds guide</a> · <a href="faq.html" style="color:var(--accent)">FAQ</a> · <a href="about.html" style="color:var(--accent)">About &amp; contact</a> · <a href="privacy.html" style="color:var(--accent)">Privacy policy</a></p>
+      <p id="amazon-disclosure"><strong>Amazon Associates:</strong> The GSE Exit Monitor is a participant in the Amazon Services LLC Associates Program, an affiliate advertising program designed to provide a means for sites to earn advertising fees by advertising and linking to Amazon.com. As an Amazon Associate, we earn from qualifying purchases. Some links on this site are affiliate links, which means we may earn a small commission if you buy through them, at no extra cost to you.</p>
   </section>
 </footer>
 </div>
